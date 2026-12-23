@@ -2,10 +2,11 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Sixto Manuel Cáceres Terrones",
-    "label": "AI Engineer — LLM agents, MCP and evals",
+    "label": "AI Engineer: LLM agents, MCP servers, observability and evals",
     "email": "its.manuel.caceres@gmail.com",
-    "url": "https://devnyro.com",
-    "summary": "AI engineer who puts LLM agents into production and measures whether they work. Built SAM's MCP server (43 permission-scoped tools used from ChatGPT, Claude and Cursor) and its tool-calling assistant, now on paid plans. Thesis on LLM Text-to-SQL raised accuracy from 54% to 69% on BIRD and from 75% to 85% on Spider. Ships end to end, from client discovery to deployed web and mobile apps.",
+    "url": "https://github.com/LaterSpec",
+    "summary": "AI engineer who puts LLM agents into production and measures whether they work. Built Ward, a self-hosted monitoring platform that coding agents query through a 38-tool MCP server, and SAM, a finance product on paid plans whose assistant and 43-tool MCP server share one typed catalog. Thesis on LLM Text-to-SQL raised accuracy from 54% to 69% on BIRD and from 75% to 85% on Spider. Co-founder at Moontecx, working from client discovery to deployment.",
+    "openTo": ["AI Engineer", "Applied AI Engineer", "Forward Deployed Engineer", "AI evaluation"],
     "location": { "city": "Arequipa", "countryCode": "PE" },
     "profiles": [
       { "network": "GitHub", "username": "LaterSpec", "url": "https://github.com/LaterSpec" },
@@ -14,8 +15,21 @@
   },
   "work": [
     {
+      "name": "Moontecx S.A.C.",
+      "position": "Co-Founder & Founding Engineer",
+      "location": "Arequipa, Peru",
+      "url": "https://moontecx.com",
+      "startDate": "2026-10",
+      "summary": "Client products from discovery to deployment: web, API, mobile and database.",
+      "highlights": [
+        "Main developer of a real-estate marketplace and ERP built for a client: Astro web on Cloudflare, Hono API, Flutter app, background media workers and PostgreSQL with row-level security.",
+        "Built its core workflows: legal and commercial approval before a listing is published, lead tracking, agent contracts and role-based access checked in both the API and the database.",
+        "Develops the client portal, operations console and Flutter app of an investment platform on FastAPI and PostgreSQL."
+      ]
+    },
+    {
       "name": "Nyro Operating Studio",
-      "position": "Co-Founder & Software Engineer",
+      "position": "Co-Founder (non-operating)",
       "url": "https://devnyro.com",
       "startDate": "2026-07",
       "summary": "Software for business clients, from operational discovery and architecture to deployment and support.",
@@ -23,18 +37,6 @@
         "Android app and multi-company web portal for industrial-safety operations, integrating Huawei REST API data with company reports and certificates.",
         "Offline-first Android maintenance-reporting app that syncs on reconnect, with a Cloudflare Workers dashboard and private R2 photo storage.",
         "Retail workflows for sales, cash, inventory, expenses and payment reconciliation; searchable medical catalog for a healthcare business."
-      ]
-    },
-    {
-      "name": "SAM",
-      "position": "Founder & Engineer",
-      "url": "https://sam-app.its-manuel-caceres.workers.dev/welcome",
-      "startDate": "2026-05",
-      "summary": "AI-native personal finance platform (web, PWA and Android).",
-      "highlights": [
-        "Remote MCP server with 43 typed tools: per-user scopes, hashed bearer tokens, audit logs with redacted inputs and a stateless JSON-RPC transport for Cloudflare Workers; works with ChatGPT, Claude and Cursor.",
-        "In-app assistant (Samy) on the same tool catalog, with long-term user memory, an off-topic guardrail, confirmation before writes and per-plan usage metering.",
-        "Free, Pro and Agent plans with server-enforced quotas on AI messages and MCP calls; first paid accounts in November 2026."
       ]
     },
     {
@@ -65,7 +67,7 @@
       "institution": "Universidad Católica San Pablo",
       "area": "Computer Science",
       "studyType": "B.Sc.",
-      "endDate": "2026-12",
+      "endDate": "2027-06",
       "courses": ["Thesis: selective error recovery for LLM-generated Text-to-SQL"]
     }
   ],
@@ -73,6 +75,33 @@
     { "name": "AWS Academy Cloud Foundations", "date": "2025", "issuer": "Amazon Web Services" }
   ],
   "projects": [
+    {
+      "name": "Ward",
+      "description": "Self-hosted error and performance monitoring for developers and coding agents. Source code is private.",
+      "startDate": "2026-12",
+      "roles": ["Creator"],
+      "highlights": [
+        "Sentry-SDK-compatible server for errors, traces, logs, uptime, cron and SLO alerts as a single Node.js process with no runtime dependencies; in production since December 2026, monitoring a real-estate platform's services.",
+        "38-tool MCP server so agents such as Claude Code can diagnose failures: one investigate_issue call returns the stack trace, request, trace, logs, likely causes and a successful request to compare against.",
+        "Treats telemetry as untrusted input to limit prompt injection: results sit inside random delimiters, sensitive fields are redacted, tokens are read-only by default and every call is audited.",
+        "Node.js agent that needs no code changes and traces PostgreSQL by parsing its wire protocol, for about 25 µs per query (local benchmark); the server flags N+1 and slow queries.",
+        "Compares error rate and p95 latency per route after each deploy to flag regressions; covered by 217 automated tests."
+      ],
+      "keywords": ["MCP", "observability", "TypeScript", "Node.js", "SQLite", "PostgreSQL", "Docker"]
+    },
+    {
+      "name": "SAM",
+      "description": "AI-native personal finance platform (web, PWA and Android). Source code is private.",
+      "url": "https://sam-app.its-manuel-caceres.workers.dev/welcome",
+      "startDate": "2026-05",
+      "roles": ["Founder & Engineer"],
+      "highlights": [
+        "Remote MCP server with 43 typed tools: per-user scopes, hashed bearer tokens, audit logs with redacted inputs and a stateless JSON-RPC transport for Cloudflare Workers; works with ChatGPT, Claude and Cursor.",
+        "In-app assistant (Samy) on the same tool catalog, with long-term user memory, an off-topic guardrail, confirmation before writes and per-plan usage metering.",
+        "Free, Pro and Agent plans with server-enforced quotas on AI messages and MCP calls; first paying users in November 2026."
+      ],
+      "keywords": ["MCP", "LLM agents", "Next.js", "TypeScript", "Vercel AI SDK", "Drizzle", "Neon", "PostgreSQL", "Cloudflare Workers", "Flutter"]
+    },
     {
       "name": "Text-to-SQL error recovery with LLMs (B.Sc. thesis)",
       "url": "https://github.com/LaterSpec/PFC-Tesis-Code",
@@ -99,14 +128,23 @@
         "Ran HippoRAG (graph-based retrieval) with GPT-4o-mini and NV-Embed-v2 and prototyped SURE; measured Recall@k and QA exact match / F1."
       ],
       "keywords": ["RAG", "embeddings", "OpenAI API"]
+    },
+    {
+      "name": "Applied AI coursework (Anyone AI, in progress)",
+      "highlights": [
+        "Fine-tuned Qwen2.5-0.5B with LoRA for support replies: intent accuracy 69% to 96% against the base model on 52 queries.",
+        "Built a LangGraph agent with hybrid retrieval and reranking."
+      ],
+      "keywords": ["LoRA", "fine-tuning", "LangChain", "LangGraph", "RAG", "Hugging Face"]
     }
   ],
   "skills": [
-    { "name": "AI & LLMs", "keywords": ["OpenAI API", "Vercel AI SDK", "Model Context Protocol", "tool calling", "agents", "RAG", "embeddings", "LLM evaluation", "Text-to-SQL", "PyTorch", "Hugging Face", "scikit-learn"] },
+    { "name": "AI & LLMs", "keywords": ["OpenAI API", "Vercel AI SDK", "Model Context Protocol", "tool calling", "agents", "RAG", "embeddings", "LLM evaluation", "guardrails", "prompt-injection defense", "LoRA fine-tuning", "LangChain", "LangGraph", "Text-to-SQL", "PyTorch", "Hugging Face", "scikit-learn"] },
+    { "name": "Observability", "keywords": ["error tracking", "distributed tracing", "structured logs", "SLOs", "deploy regression checks", "Sentry SDK"] },
     { "name": "AI-assisted engineering", "keywords": ["Claude Code", "Codex", "Cursor", "AGENTS.md", "agent skills"] },
     { "name": "Languages", "keywords": ["TypeScript", "Python", "SQL", "Dart", "Kotlin", "JavaScript", "C++", "Elixir"] },
     { "name": "Web & mobile", "keywords": ["Next.js", "React", "Node.js", "FastAPI", "Flutter", "Android", "Drizzle ORM", "Tailwind CSS"] },
-    { "name": "Data & cloud", "keywords": ["PostgreSQL", "Neon", "Supabase", "pandas", "Polars", "Kafka", "Spark", "Flink", "AWS", "GCP", "Cloudflare Workers", "Vercel", "Docker", "GitHub Actions"] }
+    { "name": "Data & cloud", "keywords": ["PostgreSQL", "Neon", "Supabase", "SQLite", "pandas", "Polars", "Kafka", "Spark", "Flink", "AWS", "GCP", "Cloudflare Workers", "Vercel", "Docker", "GitHub Actions"] }
   ],
   "languages": [
     { "language": "Spanish", "fluency": "Native speaker" },
